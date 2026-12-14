@@ -40,7 +40,7 @@
 
 车体与车轮各有几何外形、碰撞和惯性。车体两侧各有两个连续轮关节，轮距 0.49 m、轮径 0.18 m。初次试跑中，横向摩擦偏大，发出转向指令后车体偏航变化较小。将轮轴方向指定为横向摩擦方向，并降低横向摩擦系数，随后重新录包。滑移转向插件订阅 `/cmd_vel`，输出 `/odom` 并广播 `odom → base_link`。关节状态插件与 Robot State Publisher 提供各车轮的 TF，并将前部标记作为静态帧发布。[Gazebo Noetic 四轮驱动插件](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/noetic-devel/gazebo_plugins/src/gazebo_ros_skid_steer_drive.cpp)
 
-启动键盘节点后，通过 `i` 前进、`j` 原地左转、`u` 前进并左转、逗号倒车、`k` 停车。使用下列命令录制。
+用键盘节点控制小车，按 `i` 前进、`j` 原地左转、`u` 前进并左转、逗号倒车、`k` 停车。下列命令将录包写入当前目录，提交时将录好的文件放入 `bags/`。
 
 ```bash
 rosbag record --lz4 -O week3_drive.bag /cmd_vel /odom /tf /tf_static
@@ -53,7 +53,9 @@ rosbag record --lz4 -O week3_drive.bag /cmd_vel /odom /tf /tf_static
 | `/tf` | 车体运动及轮关节转动产生的动态坐标变换 |
 | `/tf_static` | 前部标记相对车体的固定安装变换 |
 
-录包完成后停止 Gazebo、键盘和状态发布节点，保留 ROS Master。将 `/use_sim_time` 设为 `true`，打开 RViz 的回放配置，以 `odom` 为 Fixed Frame，显示 TF 和订阅 `/odom` 的 Odometry，把 Keep 设为 300。历史箭头表示各帧的位置和朝向，原地转向时会在同一位置留下多个方向的箭头。执行 `rosbag play --clock --delay=1 bags/week3_drive.bag`，由播放节点按包内时间戳发布 `/clock`。Gazebo 运行期间的 `/clock` 则来自 Gazebo；它用于录制时核对仿真时间。
+录制时，Gazebo 发布 `/clock`，用于核对仿真时间。停车并结束录制后，关闭键盘控制、Gazebo 和状态发布节点，保留独立运行的 ROS Master。
+
+回放时，先执行 `rosparam set /use_sim_time true`，再打开 RViz 的[回放配置](rviz/car_replay.rviz)。将 Fixed Frame 设为 `odom`，启用 TF，让 Odometry 订阅 `/odom`，并将 Keep 设为 300。在另一个终端进入本报告所在目录，执行 `rosbag play --clock --delay=1 bags/week3_drive.bag`。此时由 rosbag 播放节点按录包时间戳发布 `/clock`。
 
 ## 三、结果展示
 
@@ -73,21 +75,35 @@ rosbag record --lz4 -O week3_drive.bag /cmd_vel /odom /tf /tf_static
 | `odom → camera_optical_frame` | (0.200, 0.000, 0.300) | (0.719, 0.842, 0.300) | (-0.500, 0.500, -0.500, 0.500) | (-0.663, 0.245, -0.245, 0.663) |
 | `base_link → camera_link` | (0.200, 0.000, 0.300) | (0.200, 0.000, 0.300) | (0.000, 0.000, 0.000, 1.000) | (0.000, 0.000, 0.000, 1.000) |
 
-树的链路为 `odom → base_link → camera_link → camera_optical_frame`。[TF 树 PDF](frames.pdf) 由 `view_frames.py` 从运行中的 TF 获取；它显示四条传感器安装边和一条车体运动边，各子帧只有一个父帧。[直接父帧查询](images/02-tf-echo.png) · [移动前的 odom 视图](images/03-rviz-odom-before.png)
+从 `odom` 到相机光学帧的路径是 `odom → base_link → camera_link → camera_optical_frame`。用 `view_frames.py` 生成的 [TF 树](frames.pdf) 中，只有第一段随车体运动而变化。相机、光学帧、激光雷达和 IMU 的四条安装变换均为静态变换，每个子帧只有一个父帧。
 
-![RViz 的 Fixed Frame 为 odom](images/03-rviz-odom.png)
+![相机安装偏移及 camera_link 到光学帧的旋转读数](images/02-tf-echo.png)
+
+**以 odom 为固定帧，比较运动前后。** 运动前，车体在原点，相机位于车体前方 0.20 m、上方 0.30 m。运动后，相机光学帧与车体在 `odom` 中的平移之差为 (0.130, 0.152, 0.300) m。水平距离仍约为 0.20 m，水平方向随车体转动，高度差仍为 0.30 m。
+
+![运动前，Fixed Frame 为 odom](images/03-rviz-odom-before.png)
+
+![运动后，Fixed Frame 为 odom](images/03-rviz-odom.png)
+
+**以 base_link 为固定帧，检查相机安装位姿。** 相机刚性固定在车体上，`base_link → camera_link` 的平移始终为 (0.20, 0.00, 0.30) m，两个坐标系的对应轴方向一致。切换固定帧只改变观察基准。
 
 ![RViz 的 Fixed Frame 为 base_link](images/04-rviz-base-link.png)
 
-固定帧为 `odom` 时，平移和转向会改变车体和相机光学帧在世界参考系中的位姿。固定帧为 `base_link` 时，车体是观察基准，摄像头的固定安装偏移和轴向保持一致。
-
 ### 3.3 Gazebo 与独立回放
 
-录包时长 11.22 s，包含 `/cmd_vel` 137 条、`/odom` 337 条、`/tf` 562 条、`/tf_static` 1 条。根据里程计，车体从 (0.00, 0.00) m 移动到 (0.50, 1.01) m，偏航角由 -0.00 rad 变为 2.60 rad，累计平面位移约 3.08 m。包内可找到直行、转向、倒车和零速指令，末段里程计位置趋于稳定。回放期间已核对 `/clock` 由 rosbag 播放节点发布。
+键盘控制的线速度设为 0.45 m/s，角速度设为 0.90 rad/s。录包中的指令依次为停车、直行、原地左转、前进并左转、直行、倒车、停车。
 
 ![在重载世界中生成的四轮车](images/05-gazebo-car.png)
 
-[键盘控制终端](images/06-gazebo-keyboard.png)　[rosbag info](images/07-rosbag-info.png)　[实录 rosbag](bags/week3_drive.bag)
+![键盘控制终端的速度设置](images/06-gazebo-keyboard.png)
+
+[实录 rosbag](bags/week3_drive.bag) 时长约 11.22 s，共 1,037 条消息，其中 `/cmd_vel` 137 条、`/odom` 337 条、`/tf` 562 条、`/tf_static` 1 条。
+
+![rosbag info 显示的时长、话题和消息数量](images/07-rosbag-info.png)
+
+根据 337 帧里程计数据，车体从约 (0.00, 0.00) m 移动到 (0.50, 1.01) m，偏航角从约 0 rad 变为 2.60 rad。将相邻两帧的平面距离相加，得到行驶总路程约 **3.08 m**。直接计算首尾两帧的位置差，得到起终点直线距离约 **1.12 m**。
+
+回放期间，`/clock` 由 rosbag 播放节点发布。RViz 中的橙色箭头表示历史位置与朝向，原地左转时多个箭头在同一处呈扇形展开。最后连续收到 20 条零速指令，里程计显示车体位置趋于稳定。
 
 ![关闭 Gazebo 后，RViz 回放里程计历史](images/08-rviz-bag-replay.png)
 
