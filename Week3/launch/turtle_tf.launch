@@ -1,0 +1,14 @@
+<launch>
+  <param name="/use_sim_time" value="false"/>
+  <node pkg="turtlesim" type="turtlesim_node" name="turtlesim" output="screen"/>
+  <node pkg="beginner_tutorials" type="pose_to_tf.py" name="pose_to_tf" output="screen"/>
+  <!-- static_transform_publisher arguments are x y z qx qy qz qw parent child. -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="laser_mount"
+        args="0.24 0.00 0.20 0 0 0 1 base_link laser"/>
+  <node pkg="tf2_ros" type="static_transform_publisher" name="imu_mount"
+        args="-0.05 0.00 0.13 0 0 0.7071067812 0.7071067812 base_link imu_link"/>
+  <node pkg="tf2_ros" type="static_transform_publisher" name="camera_mount"
+        args="0.20 0.00 0.30 0 0 0 1 base_link camera_link"/>
+  <node pkg="tf2_ros" type="static_transform_publisher" name="camera_optical_axes"
+        args="0 0 0 -0.5 0.5 -0.5 0.5 camera_link camera_optical_frame"/>
+</launch>

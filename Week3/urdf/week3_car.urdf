@@ -1,0 +1,202 @@
+<?xml version="1.0"?>
+<robot name="week3_car">
+  <material name="body_blue"><color rgba="0.10 0.33 0.78 1"/></material>
+  <material name="tire_black"><color rgba="0.08 0.09 0.11 1"/></material>
+  <material name="rim_gray"><color rgba="0.55 0.62 0.70 1"/></material>
+  <material name="front_light"><color rgba="0.96 0.75 0.16 1"/></material>
+
+  <link name="base_link">
+    <inertial>
+      <mass value="4.0"/>
+      <inertia ixx="0.067333" ixy="0" ixz="0" iyy="0.128533" iyz="0" izz="0.178800"/>
+    </inertial>
+    <collision>
+      <geometry><box size="0.60 0.42 0.16"/></geometry>
+    </collision>
+    <visual>
+      <geometry><box size="0.60 0.42 0.16"/></geometry>
+      <material name="body_blue"/>
+    </visual>
+    <visual>
+      <origin xyz="0.26 0 0.087"/>
+      <geometry><box size="0.056 0.29 0.014"/></geometry>
+      <material name="front_light"/>
+    </visual>
+  </link>
+  <link name="front_marker"/>
+  <joint name="front_marker_mount" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_marker"/>
+    <origin xyz="0.26 0 0.10"/>
+  </joint>
+
+  <link name="left_front_wheel">
+    <inertial>
+      <mass value="0.28"/>
+      <inertia ixx="0.000637" ixy="0" ixz="0" iyy="0.001134" iyz="0" izz="0.000637"/>
+    </inertial>
+    <collision>
+      <origin rpy="1.57079632679 0 0"/>
+      <geometry><cylinder radius="0.09" length="0.055"/></geometry>
+    </collision>
+    <visual>
+      <origin rpy="1.57079632679 0 0"/>
+      <geometry><cylinder radius="0.09" length="0.055"/></geometry>
+      <material name="tire_black"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0.029 0" rpy="1.57079632679 0 0"/>
+      <geometry><cylinder radius="0.047" length="0.007"/></geometry>
+      <material name="rim_gray"/>
+    </visual>
+  </link>
+  <joint name="left_front_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_front_wheel"/>
+    <origin xyz="0.20 0.245 -0.055"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="0.015"/>
+  </joint>
+  <gazebo reference="left_front_wheel">
+    <!-- The cylinder axis is lateral; reduce friction along it for skid steering. -->
+    <fdir1>0 0 1</fdir1>
+    <mu1>0.10</mu1>
+    <mu2>0.9</mu2>
+    <material>Gazebo/Black</material>
+  </gazebo>
+
+  <link name="right_front_wheel">
+    <inertial>
+      <mass value="0.28"/>
+      <inertia ixx="0.000637" ixy="0" ixz="0" iyy="0.001134" iyz="0" izz="0.000637"/>
+    </inertial>
+    <collision>
+      <origin rpy="1.57079632679 0 0"/>
+      <geometry><cylinder radius="0.09" length="0.055"/></geometry>
+    </collision>
+    <visual>
+      <origin rpy="1.57079632679 0 0"/>
+      <geometry><cylinder radius="0.09" length="0.055"/></geometry>
+      <material name="tire_black"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.029 0" rpy="1.57079632679 0 0"/>
+      <geometry><cylinder radius="0.047" length="0.007"/></geometry>
+      <material name="rim_gray"/>
+    </visual>
+  </link>
+  <joint name="right_front_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_front_wheel"/>
+    <origin xyz="0.20 -0.245 -0.055"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="0.015"/>
+  </joint>
+  <gazebo reference="right_front_wheel">
+    <!-- The cylinder axis is lateral; reduce friction along it for skid steering. -->
+    <fdir1>0 0 1</fdir1>
+    <mu1>0.10</mu1>
+    <mu2>0.9</mu2>
+    <material>Gazebo/Black</material>
+  </gazebo>
+
+  <link name="left_rear_wheel">
+    <inertial>
+      <mass value="0.28"/>
+      <inertia ixx="0.000637" ixy="0" ixz="0" iyy="0.001134" iyz="0" izz="0.000637"/>
+    </inertial>
+    <collision>
+      <origin rpy="1.57079632679 0 0"/>
+      <geometry><cylinder radius="0.09" length="0.055"/></geometry>
+    </collision>
+    <visual>
+      <origin rpy="1.57079632679 0 0"/>
+      <geometry><cylinder radius="0.09" length="0.055"/></geometry>
+      <material name="tire_black"/>
+    </visual>
+    <visual>
+      <origin xyz="0 0.029 0" rpy="1.57079632679 0 0"/>
+      <geometry><cylinder radius="0.047" length="0.007"/></geometry>
+      <material name="rim_gray"/>
+    </visual>
+  </link>
+  <joint name="left_rear_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_rear_wheel"/>
+    <origin xyz="-0.20 0.245 -0.055"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="0.015"/>
+  </joint>
+  <gazebo reference="left_rear_wheel">
+    <!-- The cylinder axis is lateral; reduce friction along it for skid steering. -->
+    <fdir1>0 0 1</fdir1>
+    <mu1>0.10</mu1>
+    <mu2>0.9</mu2>
+    <material>Gazebo/Black</material>
+  </gazebo>
+
+  <link name="right_rear_wheel">
+    <inertial>
+      <mass value="0.28"/>
+      <inertia ixx="0.000637" ixy="0" ixz="0" iyy="0.001134" iyz="0" izz="0.000637"/>
+    </inertial>
+    <collision>
+      <origin rpy="1.57079632679 0 0"/>
+      <geometry><cylinder radius="0.09" length="0.055"/></geometry>
+    </collision>
+    <visual>
+      <origin rpy="1.57079632679 0 0"/>
+      <geometry><cylinder radius="0.09" length="0.055"/></geometry>
+      <material name="tire_black"/>
+    </visual>
+    <visual>
+      <origin xyz="0 -0.029 0" rpy="1.57079632679 0 0"/>
+      <geometry><cylinder radius="0.047" length="0.007"/></geometry>
+      <material name="rim_gray"/>
+    </visual>
+  </link>
+  <joint name="right_rear_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_rear_wheel"/>
+    <origin xyz="-0.20 -0.245 -0.055"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="0.015"/>
+  </joint>
+  <gazebo reference="right_rear_wheel">
+    <!-- The cylinder axis is lateral; reduce friction along it for skid steering. -->
+    <fdir1>0 0 1</fdir1>
+    <mu1>0.10</mu1>
+    <mu2>0.9</mu2>
+    <material>Gazebo/Black</material>
+  </gazebo>
+
+  <gazebo reference="base_link">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+  <gazebo>
+    <plugin name="four_wheel_drive" filename="libgazebo_ros_skid_steer_drive.so">
+      <robotNamespace>/</robotNamespace>
+      <leftFrontJoint>left_front_joint</leftFrontJoint>
+      <rightFrontJoint>right_front_joint</rightFrontJoint>
+      <leftRearJoint>left_rear_joint</leftRearJoint>
+      <rightRearJoint>right_rear_joint</rightRearJoint>
+      <wheelSeparation>0.49</wheelSeparation>
+      <wheelDiameter>0.18</wheelDiameter>
+      <torque>3.5</torque>
+      <updateRate>30</updateRate>
+      <commandTopic>/cmd_vel</commandTopic>
+      <odometryTopic>/odom</odometryTopic>
+      <odometryFrame>odom</odometryFrame>
+      <robotBaseFrame>base_link</robotBaseFrame>
+      <broadcastTF>true</broadcastTF>
+      <covariance_x>0.0001</covariance_x>
+      <covariance_y>0.0001</covariance_y>
+      <covariance_yaw>0.01</covariance_yaw>
+    </plugin>
+    <plugin name="wheel_joint_states" filename="libgazebo_ros_joint_state_publisher.so">
+      <robotNamespace>/</robotNamespace>
+      <jointName>left_front_joint,right_front_joint,left_rear_joint,right_rear_joint</jointName>
+      <updateRate>20</updateRate>
+    </plugin>
+  </gazebo>
+</robot>

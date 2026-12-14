@@ -1,0 +1,90 @@
+Panels:
+- Class: rviz/Displays
+  Name: Displays
+  Property Tree Widget:
+    Expanded:
+    - /Global Options1
+    - /Recorded odometry1
+    Splitter Ratio: 0.56
+Visualization Manager:
+  Class: ''
+  Enabled: true
+  Displays:
+  - Class: rviz/Grid
+    Name: Grid
+    Enabled: true
+    Value: true
+    Cell Size: 0.5
+    Color: 95; 106; 120
+    Plane Cell Count: 18
+    Alpha: 0.65
+    Plane: XY
+    Reference Frame: <Fixed Frame>
+  - Class: rviz/TF
+    Name: TF
+    Enabled: true
+    Value: true
+    Show Arrows: true
+    Show Axes: true
+    Show Names: true
+    Frame Timeout: 60
+    Marker Scale: 0.78
+    Frames:
+      All Enabled: false
+      base_link:
+        Value: true
+      odom:
+        Value: true
+      front_marker:
+        Value: false
+      left_front_wheel:
+        Value: false
+      right_front_wheel:
+        Value: false
+      left_rear_wheel:
+        Value: false
+      right_rear_wheel:
+        Value: false
+  - Class: rviz/Odometry
+    Name: Recorded odometry
+    Enabled: true
+    Value: true
+    Keep: 300
+    Topic: /odom
+    Position Tolerance: 0.08
+    Angle Tolerance: 0.22
+    Covariance:
+      Value: false
+    Shape:
+      Value: Arrow
+      Color: 255; 159; 63
+      Alpha: 1
+      Shaft Length: 0.125
+      Shaft Radius: 0.021
+      Head Length: 0.09
+      Head Radius: 0.037
+  Global Options:
+    Fixed Frame: odom
+    Frame Rate: 22
+    Background Color: 35; 42; 53
+  Tools:
+  - Class: rviz/Interact
+  - Class: rviz/MoveCamera
+  - Class: rviz/Select
+  Views:
+    Current:
+      Class: rviz/Orbit
+      Distance: 4.65
+      Pitch: 1.05
+      Yaw: 4.25
+      Focal Point:
+        X: 0.86
+        Y: 0.55
+        Z: 0.0
+      Target Frame: <Fixed Frame>
+      Near Clip Distance: 0.01
+Window Geometry:
+  Width: 1310
+  Height: 790
+  X: 25
+  Y: 42
