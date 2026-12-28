@@ -1,0 +1,15 @@
+# 实操手册第 22 页。公开脱敏结构，null 为已隐去的数值，不可部署。
+header:
+  seq: 0
+  stamp: {secs: 0, nsecs: 0}
+  frame_id: front_6mm
+height: null
+width: null
+distortion_model: plumb_bob
+D: [null, null, null, null, null]
+K: [null, null, null, null, null, null, null, null, null]
+R: [null, null, null, null, null, null, null, null, null]
+P: [null, null, null, null, null, null, null, null, null, null, null, null]
+binning_x: 0
+binning_y: 0
+roi: {x_offset: 0, y_offset: 0, height: 0, width: 0, do_rectify: false}
